@@ -78,7 +78,7 @@ export const AboutSection: React.FC = () => {
             <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-primary)]">
                 <img
-                  src="/images/events/sih-team-soul.jpg"
+                  src="./images/events/sih-team-soul.jpg"
                   alt="Ritesh Chaturvedi and Team Soul presenting AeroPulse at Smart India Hackathon 2024 Grand Finale, MIT-ADT University Pune"
                   referrerPolicy="no-referrer"
                   loading="lazy"

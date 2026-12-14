@@ -28,7 +28,7 @@ export const CERTIFICATES: CertificateItem[] = [
     highlight: true,
     summary:
       'National Grand Finalist (Hardware Edition) with Team Soul for Problem Statement SIH1583 (DMRC / MoHUA — AeroPulse Metro Tunnel Booster Fan Monitoring System).',
-    imagePath: '/images/certificates/cam-13.jpg',
+    imagePath: './images/certificates/cam-13.jpg',
   },
   {
     id: 'idea-lab-2023',
@@ -39,7 +39,7 @@ export const CERTIFICATES: CertificateItem[] = [
     highlight: true,
     summary:
       'One-month hands-on internship covering G-code/M-code, laser cutting, CNC machining, 3D scanning & printing, PCB design & fabrication, and IoT/ML product development.',
-    imagePath: '/images/certificates/cam-01.jpg',
+    imagePath: './images/certificates/cam-01.jpg',
   },
   {
     id: 'csvtu-iot',
@@ -50,7 +50,7 @@ export const CERTIFICATES: CertificateItem[] = [
     highlight: true,
     summary:
       'Completed formal online university training in Internet of Things fundamentals, Arduino interfacing, and hardware-software systems with a B+ grade.',
-    imagePath: '/images/certificates/cam-02.jpg',
+    imagePath: './images/certificates/cam-02.jpg',
     privacyNote: 'Registration number and family details redacted for privacy.',
   },
   {
@@ -61,7 +61,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Internship & Training',
     summary:
       'Participated in BITSHINE 2023, jointly organized by BIT AICTE IDEA Lab and the Department of Computer Science & Engineering at BIT Durg.',
-    imagePath: '/images/certificates/bitshine-2023.jpg',
+    imagePath: './images/certificates/bitshine-2023.jpg',
   },
   {
     id: 'python-quiz-100',
@@ -70,7 +70,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: 'July 2021',
     category: 'Technical & Quizzes',
     summary: 'Completed the Python programming quiz competition with a 100% passing score.',
-    imagePath: '/images/certificates/cam-03.jpg',
+    imagePath: './images/certificates/cam-03.jpg',
     privacyNote: 'Certificate identifier redacted for privacy.',
   },
   {
@@ -80,7 +80,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: '8 July 2021',
     category: 'Technical & Quizzes',
     summary: 'Completed online introductory Python course and assessment during self-directed learning phase.',
-    imagePath: '/images/certificates/cam-07.jpg',
+    imagePath: './images/certificates/cam-07.jpg',
     privacyNote: 'Certificate ID and verification URL redacted.',
   },
   {
@@ -90,7 +90,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: '8 July 2021',
     category: 'Technical & Quizzes',
     summary: 'Completed foundational Artificial Intelligence online quiz assessment.',
-    imagePath: '/images/certificates/cam-05.jpg',
+    imagePath: './images/certificates/cam-05.jpg',
     privacyNote: 'Certificate ID and verification URL redacted.',
   },
   {
@@ -100,7 +100,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: '8 July 2021',
     category: 'Technical & Quizzes',
     summary: 'Completed online quiz assessment in Adobe Photoshop and digital imaging fundamentals.',
-    imagePath: '/images/certificates/cam-04.jpg',
+    imagePath: './images/certificates/cam-04.jpg',
     privacyNote: 'Certificate ID and verification URL redacted.',
   },
   {
@@ -110,7 +110,7 @@ export const CERTIFICATES: CertificateItem[] = [
     date: 'March 2021',
     category: 'Technical & Quizzes',
     summary: 'Completed foundational cybersecurity and ethical hacking awareness quiz.',
-    imagePath: '/images/certificates/cam-06.jpg',
+    imagePath: './images/certificates/cam-06.jpg',
     privacyNote: 'Reference number redacted for privacy.',
   },
   {
@@ -121,7 +121,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'School Exhibition',
     summary:
       'Participated under the Computer subject in Montfort School’s Annual Exhibition Fest—where my first HTML website (Seven Wonders of the World) debuted.',
-    imagePath: '/images/certificates/cam-12.jpg',
+    imagePath: './images/certificates/cam-12.jpg',
     privacyNote: 'Family details redacted for privacy.',
   },
   // Early Creative ("Creativity before code")
@@ -133,7 +133,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Early Creative',
     isEarlyCreative: true,
     summary: 'Recognized for participation and exemplary performance in Drawing during early school years.',
-    imagePath: '/images/certificates/cam-11.jpg',
+    imagePath: './images/certificates/cam-11.jpg',
   },
   {
     id: 'montfort-noticeboard-2015',
@@ -143,7 +143,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Early Creative',
     isEarlyCreative: true,
     summary: 'Secured First place in inter-house Notice Board visual design activity (Class VII).',
-    imagePath: '/images/certificates/cam-08.jpg',
+    imagePath: './images/certificates/cam-08.jpg',
     privacyNote: 'Family details redacted for privacy.',
   },
   {
@@ -154,7 +154,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Early Creative',
     isEarlyCreative: true,
     summary: 'Secured First place in inter-house Collage art competition (Class VII).',
-    imagePath: '/images/certificates/cam-09.jpg',
+    imagePath: './images/certificates/cam-09.jpg',
     privacyNote: 'Family details redacted for privacy.',
   },
   {
@@ -165,7 +165,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Early Creative',
     isEarlyCreative: true,
     summary: 'Awarded Second place in Montfort School’s Annual Function Dance competition (Class VIII).',
-    imagePath: '/images/certificates/cam-10.jpg',
+    imagePath: './images/certificates/cam-10.jpg',
   },
 ];
 

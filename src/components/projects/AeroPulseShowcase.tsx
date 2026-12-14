@@ -315,7 +315,7 @@ export const AeroPulseShowcase: React.FC<AeroPulseShowcaseProps> = ({ onOpenCert
           <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:col-span-5">
             <div className="relative h-full min-h-[220px]">
               <img
-                src="/images/events/bit-appreciation.jpg"
+                src="./images/events/bit-appreciation.jpg"
                 alt="Bhilai Institute of Technology Durg trophy and letter of appreciation for Smart India Hackathon 2024 participation"
                 referrerPolicy="no-referrer"
                 loading="lazy"

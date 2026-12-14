@@ -65,7 +65,7 @@ export function resolveAssistantQuery(rawQuery: string): AssistantResponse {
     return {
       text: 'You can directly view or download Ritesh Chaturvedi’s actual resume PDF right here.',
       actions: [
-        { label: 'Download Resume PDF', href: '/documents/Ritesh_Chaturvedi_Resume.pdf' },
+        { label: 'Download Resume PDF', href: './documents/Ritesh_Chaturvedi_Resume.pdf' },
         { label: 'View Experience Section', sectionId: 'experience' },
       ],
     };

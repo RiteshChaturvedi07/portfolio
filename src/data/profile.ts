@@ -65,11 +65,11 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/ritesh-chaturvedi-050121221',
     rvcLive: 'https://rvc-beta.netlify.app/',
     rvcSource: 'https://github.com/RiteshChaturvedi07/RVC',
-    resumePath: '/documents/Ritesh_Chaturvedi_Resume.pdf',
+    resumePath: './documents/Ritesh_Chaturvedi_Resume.pdf',
   },
   portrait: {
-    cutout: '/images/portrait/ritesh-portrait-cutout.png',
-    original: '/images/portrait/ritesh-portrait.png',
+    cutout: './images/portrait/ritesh-portrait-cutout.png',
+    original: './images/portrait/ritesh-portrait.png',
   },
   heroMetadata: [
     { label: 'Base', value: 'India' },

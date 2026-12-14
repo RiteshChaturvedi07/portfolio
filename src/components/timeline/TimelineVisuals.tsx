@@ -282,7 +282,7 @@ export const TimelineVisual: React.FC<TimelineVisualProps> = ({
         <div className="overflow-hidden rounded-lg border border-[var(--accent)]/40 bg-[var(--bg-primary)]">
           <div className="relative aspect-[16/9] w-full overflow-hidden">
             <img
-              src="/images/events/sih-memorabilia.jpg"
+              src="./images/events/sih-memorabilia.jpg"
               alt="Smart India Hackathon 2024 Hardware Edition Grand Finale plaque, certificate, and participant badge"
               referrerPolicy="no-referrer"
               loading="lazy"
