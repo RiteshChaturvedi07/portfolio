@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #f5f6f2;
+  --bg-secondary: #ecefe9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f9faf7;
+  --text-primary: #101713;
+  --text-secondary: #53615a;
+  --text-muted: #6c7a73;
+  --accent: #087f5b;
+  --accent-secondary: #099268;
+  --accent-subtle: #12b886;
+  --border-subtle: #dde5df;
+  --border-strong: #c5d3ca;
+  --accent-glow: rgba(8, 127, 91, 0.14);
+  --grid-line: rgba(16, 23, 19, 0.045);
+}
+
+.dark {
+  --bg-primary: #050807;
+  --bg-secondary: #0b100e;
+  --bg-surface: #101814;
+  --bg-surface-elevated: #141f1a;
+  --text-primary: #f2f5f3;
+  --text-secondary: #a0aea6;
+  --text-muted: #63736a;
+  --accent: #39f58a;
+  --accent-secondary: #00c896;
+  --accent-subtle: #79ffe1;
+  --border-subtle: #20362a;
+  --border-strong: #2c4b3a;
+  --accent-glow: rgba(57, 245, 138, 0.16);
+  --grid-line: rgba(57, 245, 138, 0.055);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Architectural micro-grid backdrop */
+.bg-engineering-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Marquee animation for technology icon strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle vertical scan line on hero portrait */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle fan spin for AeroPulse industrial simulation */
+@keyframes fan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
