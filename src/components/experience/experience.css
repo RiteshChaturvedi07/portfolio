@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Immersive Portfolio Experience Engine — Adaptive Environment Design Tokens
+   - Preserves existing black & emerald-green identity in Engineer & Focus Mode
+   - Provides subtle translucent section surfaces so continuous parallax &
+     particles flow gracefully across all sections while keeping WCAG AA contrast
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #f5f6f2;
+}
+
+.dark {
+  --bg-canvas: #050807;
+}
+
+/* Smooth token transitions without layout shifts */
+html[data-env] section,
+html[data-env] footer,
+html[data-env] header {
+  transition:
+    background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. ENGINEER (DEFAULT) — Signature Black & Emerald
+   -------------------------------------------------------------------------- */
+html[data-env="engineer"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #f5f6f2;
+  --bg-primary: rgba(245, 246, 242, 0.84);
+  --bg-secondary: rgba(236, 239, 233, 0.82);
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-elevated: rgba(249, 250, 247, 0.96);
+}
+
+html.dark[data-env="engineer"][data-focus-mode="false"] {
+  --bg-canvas: #050807;
+  --bg-primary: rgba(5, 8, 7, 0.78);
+  --bg-secondary: rgba(11, 16, 14, 0.76);
+  --bg-surface: rgba(16, 24, 20, 0.9);
+  --bg-surface-elevated: rgba(20, 31, 26, 0.94);
+}
+
+/* --------------------------------------------------------------------------
+   2. HARU 春 | SPRING — Sakura Dusk & Deep Plum
+   -------------------------------------------------------------------------- */
+html[data-env="haru"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #fdf4f7;
+  --bg-primary: rgba(253, 244, 247, 0.68);
+  --bg-secondary: rgba(249, 235, 241, 0.64);
+  --bg-surface: rgba(255, 251, 253, 0.9);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --text-primary: #1f131b;
+  --text-secondary: #5c4252;
+  --text-muted: #7b5f70;
+  --accent: #be2d64;
+  --accent-secondary: #9d2455;
+  --accent-subtle: #e0578a;
+  --border-subtle: rgba(190, 45, 100, 0.16);
+  --border-strong: rgba(190, 45, 100, 0.3);
+  --accent-glow: rgba(190, 45, 100, 0.14);
+  --grid-line: rgba(190, 45, 100, 0.05);
+}
+
+html.dark[data-env="haru"][data-focus-mode="false"] {
+  --bg-canvas: #0c0914;
+  --bg-primary: rgba(13, 10, 22, 0.56);
+  --bg-secondary: rgba(20, 14, 33, 0.56);
+  --bg-surface: rgba(25, 18, 40, 0.86);
+  --bg-surface-elevated: rgba(34, 24, 52, 0.9);
+  --text-primary: #faf3f7;
+  --text-secondary: #cdb8c9;
+  --text-muted: #937d92;
+  --accent: #f59bb8;
+  --accent-secondary: #d779b5;
+  --accent-subtle: #ffd6e6;
+  --border-subtle: rgba(245, 155, 184, 0.18);
+  --border-strong: rgba(245, 155, 184, 0.32);
+  --accent-glow: rgba(245, 155, 184, 0.18);
+  --grid-line: rgba(245, 155, 184, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   3. NATSU 夏 | SUMMER — Emerald Forest & Fireflies
+   -------------------------------------------------------------------------- */
+html[data-env="natsu"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #f2f9f4;
+  --bg-primary: rgba(242, 249, 244, 0.68);
+  --bg-secondary: rgba(231, 243, 235, 0.64);
+  --bg-surface: rgba(251, 255, 252, 0.9);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --text-primary: #0f2017;
+  --text-secondary: #3f5c4c;
+  --text-muted: #5a7866;
+  --accent: #0f764b;
+  --accent-secondary: #0c603e;
+  --accent-subtle: #20a66c;
+  --border-subtle: rgba(15, 118, 75, 0.16);
+  --border-strong: rgba(15, 118, 75, 0.3);
+  --accent-glow: rgba(15, 118, 75, 0.15);
+  --grid-line: rgba(15, 118, 75, 0.05);
+}
+
+html.dark[data-env="natsu"][data-focus-mode="false"] {
+  --bg-canvas: #05110d;
+  --bg-primary: rgba(6, 18, 14, 0.56);
+  --bg-secondary: rgba(9, 25, 19, 0.56);
+  --bg-surface: rgba(12, 31, 24, 0.86);
+  --bg-surface-elevated: rgba(17, 41, 31, 0.9);
+  --text-primary: #eefaf2;
+  --text-secondary: #a7cab5;
+  --text-muted: #6f947e;
+  --accent: #76f0a3;
+  --accent-secondary: #2dd4bf;
+  --accent-subtle: #d9f99d;
+  --border-subtle: rgba(118, 240, 163, 0.18);
+  --border-strong: rgba(118, 240, 163, 0.32);
+  --accent-glow: rgba(118, 240, 163, 0.18);
+  --grid-line: rgba(118, 240, 163, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   4. AKI 秋 | AUTUMN — Burnt Amber Dusk & Maple
+   -------------------------------------------------------------------------- */
+html[data-env="aki"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #fdf6ef;
+  --bg-primary: rgba(253, 246, 239, 0.68);
+  --bg-secondary: rgba(248, 236, 224, 0.64);
+  --bg-surface: rgba(255, 252, 248, 0.9);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --text-primary: #24140d;
+  --text-secondary: #684635;
+  --text-muted: #84604e;
+  --accent: #b84a14;
+  --accent-secondary: #98390d;
+  --accent-subtle: #de6a2b;
+  --border-subtle: rgba(184, 74, 20, 0.16);
+  --border-strong: rgba(184, 74, 20, 0.3);
+  --accent-glow: rgba(184, 74, 20, 0.14);
+  --grid-line: rgba(184, 74, 20, 0.05);
+}
+
+html.dark[data-env="aki"][data-focus-mode="false"] {
+  --bg-canvas: #130b09;
+  --bg-primary: rgba(20, 12, 10, 0.56);
+  --bg-secondary: rgba(29, 16, 13, 0.56);
+  --bg-surface: rgba(34, 20, 16, 0.87);
+  --bg-surface-elevated: rgba(45, 26, 20, 0.91);
+  --text-primary: #fdf4ed;
+  --text-secondary: #d4b5a3;
+  --text-muted: #9b7a68;
+  --accent: #f7924f;
+  --accent-secondary: #e05a38;
+  --accent-subtle: #fdba74;
+  --border-subtle: rgba(247, 146, 79, 0.18);
+  --border-strong: rgba(247, 146, 79, 0.34);
+  --accent-glow: rgba(247, 146, 79, 0.18);
+  --grid-line: rgba(247, 146, 79, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   5. FUYU 冬 | WINTER — Frost Blue & Quiet Snowfall
+   -------------------------------------------------------------------------- */
+html[data-env="fuyu"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #f2f7fc;
+  --bg-primary: rgba(242, 247, 252, 0.68);
+  --bg-secondary: rgba(232, 241, 249, 0.64);
+  --bg-surface: rgba(251, 253, 255, 0.91);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.95);
+  --text-primary: #0f1b2a;
+  --text-secondary: #435a72;
+  --text-muted: #5d758e;
+  --accent: #0369a1;
+  --accent-secondary: #075985;
+  --accent-subtle: #0284c7;
+  --border-subtle: rgba(3, 105, 161, 0.16);
+  --border-strong: rgba(3, 105, 161, 0.3);
+  --accent-glow: rgba(3, 105, 161, 0.14);
+  --grid-line: rgba(3, 105, 161, 0.05);
+}
+
+html.dark[data-env="fuyu"][data-focus-mode="false"] {
+  --bg-canvas: #070d16;
+  --bg-primary: rgba(8, 15, 25, 0.56);
+  --bg-secondary: rgba(12, 22, 36, 0.56);
+  --bg-surface: rgba(15, 27, 44, 0.87);
+  --bg-surface-elevated: rgba(21, 36, 56, 0.91);
+  --text-primary: #f1f7fe;
+  --text-secondary: #b0c7dd;
+  --text-muted: #7691ad;
+  --accent: #82d4fa;
+  --accent-secondary: #38bdf8;
+  --accent-subtle: #e0f2fe;
+  --border-subtle: rgba(130, 212, 250, 0.18);
+  --border-strong: rgba(130, 212, 250, 0.34);
+  --accent-glow: rgba(130, 212, 250, 0.18);
+  --grid-line: rgba(130, 212, 250, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   6. HIMALAYAN ESCAPE — Midnight Sky, Moonlit Ridges & Glacial Cyan
+   -------------------------------------------------------------------------- */
+html[data-env="himalayan"]:not(.dark)[data-focus-mode="false"] {
+  --bg-canvas: #f2f6fb;
+  --bg-primary: rgba(242, 246, 251, 0.66);
+  --bg-secondary: rgba(232, 239, 248, 0.62);
+  --bg-surface: rgba(251, 253, 255, 0.91);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.95);
+  --text-primary: #0f1926;
+  --text-secondary: #41556b;
+  --text-muted: #5a6f86;
+  --accent: #0d7490;
+  --accent-secondary: #155e75;
+  --accent-subtle: #0891b2;
+  --border-subtle: rgba(13, 116, 144, 0.17);
+  --border-strong: rgba(13, 116, 144, 0.32);
+  --accent-glow: rgba(13, 116, 144, 0.15);
+  --grid-line: rgba(13, 116, 144, 0.05);
+}
+
+html.dark[data-env="himalayan"][data-focus-mode="false"] {
+  --bg-canvas: #050914;
+  --bg-primary: rgba(6, 11, 22, 0.5);
+  --bg-secondary: rgba(10, 17, 33, 0.52);
+  --bg-surface: rgba(13, 22, 41, 0.86);
+  --bg-surface-elevated: rgba(18, 30, 54, 0.91);
+  --text-primary: #f1f6fd;
+  --text-secondary: #b0c4de;
+  --text-muted: #768ead;
+  --accent: #6ce5e8;
+  --accent-secondary: #38bdf8;
+  --accent-subtle: #c8f7f9;
+  --border-subtle: rgba(108, 229, 232, 0.18);
+  --border-strong: rgba(108, 229, 232, 0.34);
+  --accent-glow: rgba(108, 229, 232, 0.18);
+  --grid-line: rgba(108, 229, 232, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   FOCUS MODE — Pure Distraction-Free Engineer Recruiter Presentation
+   -------------------------------------------------------------------------- */
+html[data-focus-mode="true"]:not(.dark) {
+  --bg-canvas: #f5f6f2;
+  --bg-primary: #f5f6f2;
+  --bg-secondary: #ecefe9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f9faf7;
+  --text-primary: #101713;
+  --text-secondary: #53615a;
+  --text-muted: #6c7a73;
+  --accent: #087f5b;
+  --accent-secondary: #099268;
+  --accent-subtle: #12b886;
+  --border-subtle: #dde5df;
+  --border-strong: #c5d3ca;
+  --accent-glow: rgba(8, 127, 91, 0.14);
+}
+
+html.dark[data-focus-mode="true"] {
+  --bg-canvas: #050807;
+  --bg-primary: #050807;
+  --bg-secondary: #0b100e;
+  --bg-surface: #101814;
+  --bg-surface-elevated: #141f1a;
+  --text-primary: #f2f5f3;
+  --text-secondary: #a0aea6;
+  --text-muted: #63736a;
+  --accent: #39f58a;
+  --accent-secondary: #00c896;
+  --accent-subtle: #79ffe1;
+  --border-subtle: #20362a;
+  --border-strong: #2c4b3a;
+  --accent-glow: rgba(57, 245, 138, 0.16);
+}
+
+/* Explicit user reduced-motion override */
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] .animate-marquee,
+html[data-reduced-motion="true"] .animate-scan-sweep {
+  animation: none !important;
+}

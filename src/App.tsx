@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { ArrowUp, Github, Linkedin, Mail, Sun, Moon } from 'lucide-react';
 import { useActiveSection, useTheme } from './hooks/usePortfolioHooks';
 import { CinematicLoader } from './components/animations/CinematicLoader';
@@ -21,6 +21,39 @@ import { RCCompanion } from './components/assistant/RCCompanion';
 import { CommandPalette } from './components/ui/CommandPalette';
 import { RCMonogram } from './components/ui/RCMonogram';
 import { PROFILE } from './data/profile';
+import { ExperienceProvider, useExperience } from './components/experience/ExperienceProvider';
+
+// Lazy-load optional immersive visual and audio layers so primary portfolio content paints first
+const AmbientBackground = lazy(() =>
+  import('./components/experience/AmbientBackground').then((m) => ({
+    default: m.AmbientBackground,
+  }))
+);
+const ExperienceDock = lazy(() =>
+  import('./components/experience/ExperienceDock').then((m) => ({
+    default: m.ExperienceDock,
+  }))
+);
+const EnvironmentSwitcher = lazy(() =>
+  import('./components/experience/EnvironmentSwitcher').then((m) => ({
+    default: m.EnvironmentSwitcher,
+  }))
+);
+const ExperienceSettings = lazy(() =>
+  import('./components/experience/ExperienceSettings').then((m) => ({
+    default: m.ExperienceSettings,
+  }))
+);
+const AmbientMusicPlayer = lazy(() =>
+  import('./components/experience/AmbientMusicPlayer').then((m) => ({
+    default: m.AmbientMusicPlayer,
+  }))
+);
+const FocusModeBanner = lazy(() =>
+  import('./components/experience/FocusMode').then((m) => ({
+    default: m.FocusModeBanner,
+  }))
+);
 
 const TRACKED_SECTIONS = [
   'home',
@@ -34,8 +67,9 @@ const TRACKED_SECTIONS = [
   'contact',
 ];
 
-export default function App() {
+function PortfolioShell() {
   const { theme, toggleTheme } = useTheme();
+  const { effectiveEnvironment, activeConfig, focusMode } = useExperience();
   const activeSection = useActiveSection(TRACKED_SECTIONS);
   const [commandOpen, setCommandOpen] = useState(false);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
@@ -60,7 +94,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen bg-transparent text-[var(--text-primary)]">
+      {/* Continuous Parallax Landscape & Canvas Particle Layer (Non-blocking, unmounted in Focus Mode) */}
+      <Suspense fallback={null}>
+        <AmbientBackground />
+      </Suspense>
+
       {/* Short 1.2s circuit intro (auto-skipped for returning visitors & reduced motion) */}
       <CinematicLoader />
 
@@ -73,7 +112,7 @@ export default function App() {
       />
 
       {/* Main Content */}
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <AboutSection />
         <JourneyTimeline
@@ -96,7 +135,7 @@ export default function App() {
       </main>
 
       {/* Minimal Premium Footer */}
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-12">
+      <footer className="relative z-10 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div className="flex items-start gap-3.5">
@@ -106,7 +145,9 @@ export default function App() {
                   RC. — Designed around curiosity. Built with engineering.
                 </div>
                 <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                  From the first line of HTML to the next big idea.
+                  {!focusMode && effectiveEnvironment === 'himalayan'
+                    ? activeConfig.microcopy
+                    : 'From the first line of HTML to the next big idea.'}
                 </p>
               </div>
             </div>
@@ -179,8 +220,25 @@ export default function App() {
         onOpenCertificate={(certId) => setActiveCertificateId(certId)}
       />
 
+      {/* Immersive Experience Controls & Floating Ambient Audio Player */}
+      <Suspense fallback={null}>
+        <ExperienceDock />
+        <EnvironmentSwitcher />
+        <ExperienceSettings />
+        <AmbientMusicPlayer />
+        <FocusModeBanner />
+      </Suspense>
+
       {/* Floating Robotic Portfolio Assistant */}
       <RCCompanion />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ExperienceProvider>
+      <PortfolioShell />
+    </ExperienceProvider>
   );
 }

@@ -10,16 +10,22 @@ import {
   Sun,
   Moon,
   FileDown,
+  Sparkles,
+  Music,
+  Eye,
+  SlidersHorizontal,
+  RotateCcw,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
 import { SKILL_CATEGORIES } from '../../data/skills';
 import { CERTIFICATES } from '../../data/certificates';
 import { PROFILE } from '../../data/profile';
 import type { Theme } from '../../hooks/usePortfolioHooks';
+import { useExperience } from '../experience/ExperienceProvider';
 
 interface CommandItem {
   id: string;
-  group: 'Navigation' | 'Projects' | 'Skills' | 'Certificates' | 'Actions';
+  group: 'Navigation' | 'Experience' | 'Projects' | 'Skills' | 'Certificates' | 'Actions';
   label: string;
   meta: string;
   onSelect: () => void;
@@ -44,6 +50,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState(0);
+  const {
+    environments,
+    effectiveEnvironment,
+    particlesEnabled,
+    focusMode,
+    audio,
+    setEnvironment,
+    toggleParticles,
+    toggleFocusMode,
+    setSettingsOpen,
+    resetPreferences,
+  } = useExperience();
 
   const scrollTo = (id: string) => {
     onClose();
@@ -64,6 +82,75 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       { id: 'nav-arch', group: 'Navigation', label: 'Complete 12-Project Archive', meta: 'Section 07', onSelect: () => scrollTo('archive') },
       { id: 'nav-ach', group: 'Navigation', label: 'Achievements & Certificates', meta: 'Section 08', onSelect: () => scrollTo('achievements') },
       { id: 'nav-contact', group: 'Navigation', label: 'Contact & Holographic Globe', meta: 'Section 13', onSelect: () => scrollTo('contact') },
+    ];
+
+    const experienceCmds: CommandItem[] = [
+      ...environments.map((env) => ({
+        id: `exp-env-${env.id}`,
+        group: 'Experience' as const,
+        label:
+          env.id === 'engineer'
+            ? 'Switch to Engineer Mode'
+            : `Enter ${env.name}`,
+        meta:
+          !focusMode && effectiveEnvironment === env.id
+            ? `${env.subtitle} · Active`
+            : env.subtitle,
+        onSelect: () => {
+          setEnvironment(env.id);
+          onClose();
+        },
+      })),
+      {
+        id: 'exp-particles',
+        group: 'Experience',
+        label: particlesEnabled ? 'Disable Ambient Particles' : 'Enable Ambient Particles',
+        meta: 'Atmospheric Canvas Layer',
+        onSelect: () => {
+          toggleParticles();
+          onClose();
+        },
+      },
+      {
+        id: 'exp-music',
+        group: 'Experience',
+        label: audio.isPlaying ? 'Pause Ambient Music' : 'Play Ambient Music',
+        meta: `${audio.currentTrack.title} · Web Audio`,
+        onSelect: () => {
+          audio.togglePlay();
+          onClose();
+        },
+      },
+      {
+        id: 'exp-focus',
+        group: 'Experience',
+        label: focusMode ? 'Exit Focus Mode' : 'Enable Focus Mode',
+        meta: 'Distraction-free recruiter view',
+        onSelect: () => {
+          toggleFocusMode();
+          onClose();
+        },
+      },
+      {
+        id: 'exp-settings',
+        group: 'Experience',
+        label: 'Open Experience Settings',
+        meta: 'Shortcut: Alt+E',
+        onSelect: () => {
+          onClose();
+          setSettingsOpen(true);
+        },
+      },
+      {
+        id: 'exp-reset',
+        group: 'Experience',
+        label: 'Reset Experience Preferences',
+        meta: 'Restore Engineer default & silence audio',
+        onSelect: () => {
+          resetPreferences();
+          onClose();
+        },
+      },
     ];
 
     const actions: CommandItem[] = [
@@ -122,12 +209,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       },
     }));
 
-    return [...actions, ...navs, ...projectCmds, ...skillCmds, ...certCmds];
-  }, [theme]);
+    return [...actions, ...experienceCmds, ...navs, ...projectCmds, ...skillCmds, ...certCmds];
+  }, [
+    theme,
+    environments,
+    effectiveEnvironment,
+    particlesEnabled,
+    focusMode,
+    audio,
+    setEnvironment,
+    toggleParticles,
+    toggleFocusMode,
+    setSettingsOpen,
+    resetPreferences,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return allCommands.slice(0, 12);
+    if (!q) return allCommands.slice(0, 14);
     return allCommands
       .filter(
         (c) =>
@@ -135,7 +234,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           c.meta.toLowerCase().includes(q) ||
           c.group.toLowerCase().includes(q)
       )
-      .slice(0, 14);
+      .slice(0, 16);
   }, [query, allCommands]);
 
   useEffect(() => {
@@ -166,6 +265,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const groupIcon = (group: CommandItem['group'], id: string) => {
     if (id === 'act-theme') return theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />;
     if (id === 'act-resume') return <FileDown className="h-3.5 w-3.5" />;
+    if (id === 'exp-music') return <Music className="h-3.5 w-3.5" />;
+    if (id === 'exp-focus') return <Eye className="h-3.5 w-3.5" />;
+    if (id === 'exp-settings') return <SlidersHorizontal className="h-3.5 w-3.5" />;
+    if (id === 'exp-reset') return <RotateCcw className="h-3.5 w-3.5" />;
+    if (group === 'Experience') return <Sparkles className="h-3.5 w-3.5" />;
     if (group === 'Projects') return <FolderGit2 className="h-3.5 w-3.5" />;
     if (group === 'Skills') return <Cpu className="h-3.5 w-3.5" />;
     if (group === 'Certificates') return <Award className="h-3.5 w-3.5" />;
@@ -200,7 +304,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, skills, certificates, sections, or theme..."
+                placeholder="Search projects, skills, environments (Haru, Himalayan), music, or actions..."
                 className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               <kbd className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">

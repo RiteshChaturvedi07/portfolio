@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md'
+            ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -163,6 +163,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
+        </div>
+
+        {/* Crisp Horizontal Scroll-Progress Line along Navbar bottom (zero overlap with right-edge dock) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent"
+        >
+          <div
+            className="h-full w-full bg-[var(--accent)] transition-transform duration-150"
+            style={{
+              transform: `scaleX(${scrollProgress})`,
+              transformOrigin: 'left center',
+            }}
+          />
         </div>
       </header>
 
@@ -262,21 +276,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
         <div className="h-10 w-px bg-[var(--border-subtle)]" />
       </aside>
-
-      {/* Thin Scroll-Progress Indicator on Right Edge */}
-      <div
-        aria-hidden="true"
-        className="fixed right-2.5 top-1/2 z-30 hidden h-36 w-[2px] -translate-y-1/2 overflow-hidden bg-[var(--border-subtle)] md:block"
-      >
-        <div
-          className="w-full bg-[var(--accent)] transition-transform duration-150"
-          style={{
-            height: '100%',
-            transform: `scaleY(${scrollProgress})`,
-            transformOrigin: 'top center',
-          }}
-        />
-      </div>
     </>
   );
 };
